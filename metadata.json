@@ -1,0 +1,6 @@
+{
+  "name": "A27 Performance POS",
+  "description": "Aplikasi KasirBengkel Motor Profesional A27 PERFORMANCE dengan Database Google Sheets, Manajemen Servis, Antrean, dan Keuangan Realtime.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

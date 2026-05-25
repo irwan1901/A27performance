@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Immersive UI styling variables (Deep Slate & Glowing High Contrast Orange) */
+  --color-neon-orange: #ea580c;
+  --color-neon-yellow: #facc15;
+  --color-carbon-955: #0a0f1d; /* Shell backdrop */
+  --color-carbon-950: #0f172a; /* Sidebar background */
+  --color-carbon-900: #0f172a; /* Component cards & secondary views */
+  --color-carbon-800: #1e293b; /* Borders and high-contrast dividers (slate-800) */
+  --color-carbon-700: #334155; /* Midground elements (slate-700) */
+  --color-carbon-600: #475569; /* slate-600 */
+  --color-carbon-500: #64748b; /* slate-500 */
+  --color-carbon-400: #94a3b8; /* slate-400 */
+}
+
+/* Custom premium styling utilities */
+@layer utilities {
+  .neon-border {
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.15), inset 0 0 15px rgba(234, 88, 12, 0.05);
+    border: 1px solid rgba(234, 88, 12, 0.3);
+  }
+  .neon-border-yellow {
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.15), inset 0 0 15px rgba(250, 204, 21, 0.05);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+  }
+  .glassmorphism {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(30, 41, 59, 0.6); /* slate-800 with refined transparency */
+  }
+  .glassmorphism-light {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Styling the scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-carbon-700);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon-orange);
+}
+
+/* Standard animation resets */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.70; }
+}
+.pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
